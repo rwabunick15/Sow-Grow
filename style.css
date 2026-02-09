@@ -1,0 +1,242 @@
+/* 1. VARIABLES - Ensures a consistent color scheme (Nature/Green) */
+:root {
+    --primary-green: #2d5a27;    /* Dark Green for trust/nature */
+    --light-green: #e8f5e9;      /* Light background for readability */
+    --accent-gold: #fbc02d;      /* Gold for buttons/hover contrast */
+    --text-dark: #333333;        /* High contrast text */
+    --white: #ffffff;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. CORE STYLES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: #fdfdfd; /* Clean, minimal background */
+}
+
+/* 3. NAVIGATION (Consistent across all pages) */
+nav {
+    background-color: var(--primary-green);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav .logo {
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Hover Effect for Navigation */
+nav ul li a:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: var(--accent-gold);
+}
+
+/* 4. HERO SECTION (Homepage Only) */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* 5. COMPONENTS (Buttons & Cards) */
+.btn {
+    display: inline-block;
+    background: var(--primary-green);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #23461f;
+    transform: translateY(-2px);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-top: 5px solid var(--primary-green);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Required for JS effect */
+}
+
+/* 6. FORMS (Contact Page) */
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input, textarea {
+    margin-bottom: 20px;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+/* 7. ACCESSIBILITY & INTERACTION */
+/* Visual feedback when using keyboard (Tab key) */
+input:focus, textarea:focus, .btn:focus, a:focus {
+    outline: 3px solid var(--accent-gold);
+    border-color: var(--primary-green);
+}
+
+/* Success message styling for JS */
+.success-msg {
+    text-align: center; 
+    padding: 30px; 
+    border: 2px solid var(--primary-green); 
+    border-radius: 8px; 
+    background: var(--light-green);
+}
+
+/* 8. RESPONSIVENESS (Mobile View) */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav ul {
+        margin-top: 15px;
+        padding: 0;
+    }
+
+    nav ul li {
+        margin: 0 10px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+}
+
+/* 9. FOOTER STYLES */
+footer {
+    background-color: #1b3617; /* Darker green than the header */
+    color: var(--white);
+    padding: 40px 5% 20px;
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-section h4 {
+    margin-bottom: 15px;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.footer-section p, .footer-section li {
+    font-size: 0.9rem;
+    color: #cccccc;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #cccccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem;
+    color: #888;
+}
